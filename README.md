@@ -285,28 +285,39 @@ Open in VS Code → “Reopen in Container”. Great for reproducible dev enviro
 ## Cheat Sheet
 
 ```bash
-# WSL
-wsl --list --verbose
-wsl --shutdown
-wsl --terminate Ubuntu
+## WSL
+wsl --list --verbose        # List installed WSL distros with details
+wsl --shutdown              # Shut down all running WSL instances
+wsl --terminate Ubuntu      # Terminate the Ubuntu WSL instance only
 
-# Docker
-docker ps -a
-docker images
-docker build -t myapp:dev .
-docker run --rm -it -p 8080:80 myapp:dev
-docker compose up -d
-docker compose down -v
-docker logs -f <container>
+## Docker
+docker ps -a                # List all containers (running and stopped)
+docker images               # List all local Docker images
+docker build -t myapp:dev . # Build an image from Dockerfile in current dir
+docker run --rm -it -p 8080:80 myapp:dev # Run container interactively, map port 8080
+docker compose up -d        # Start all services in background (detached)
+docker compose down -v      # Stop and remove containers, networks, and volumes
+docker logs -f <container>  # Follow logs for a running container
 
-# Permissions
-sudo usermod -aG docker $USER
-newgrp docker
+## Exec & Inspect
+docker exec -it <container> /bin/sh   # Open a shell inside a running container (use /bin/bash if available)
+docker exec <container> ls /          # List root directory of container's file system
+docker exec <container> cat /path/to/file # View contents of a file inside the container
+docker logs <container>               # Show logs for a container (non-follow mode)
 
-# Clean up
-docker system prune -af
-docker volume ls
-docker volume rm <name>
+# Example: Inspect nginx container's file system and logs
+docker exec -it nginx /bin/sh         # Open shell in nginx container
+docker exec nginx ls /usr/share/nginx/html # List web root files in nginx container
+docker logs nginx                     # Show nginx container logs
+
+## Permissions
+sudo usermod -aG docker $USER # Add your user to the docker group (no sudo needed)
+newgrp docker                  # Apply new group membership in current shell
+
+## Clean up
+docker system prune -af        # Remove all unused containers, images, networks, and cache
+docker volume ls               # List all Docker volumes
+docker volume rm <name>        # Remove a specific Docker volume
 ```
 
 ---
