@@ -1,0 +1,25 @@
+# Node / web
+node_modules/
+dist/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# VS Code
+.vscode/
+
+# Devcontainer local
+.devcontainer/.cache/
+
+# Docker
+**/.env
+docker-volume-*/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+*.log

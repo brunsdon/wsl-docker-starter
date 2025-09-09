@@ -1,0 +1,9 @@
+{
+  "name": "WSL Docker Dev",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "remoteUser": "vscode",
+  "postCreateCommand": "bash -lc 'uname -a && docker version || true'"
+}
