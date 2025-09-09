@@ -1,4 +1,3 @@
-version: "3.9"
 services:
   web:
     image: nginx:alpine
@@ -9,7 +8,10 @@ services:
     restart: unless-stopped
 
   api:
-    image: ghcr.io/hello-world:latest # Replace with your API image
+    build:
+      context: ../src/api
+      dockerfile: Dockerfile
+    # image: ghcr.io/hello-world:latest # Replace with your API image
     environment:
       - ASPNETCORE_URLS=http://+:5000
     ports:
