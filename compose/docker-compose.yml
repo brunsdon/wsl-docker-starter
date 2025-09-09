@@ -1,13 +1,27 @@
 services:
   web:
+    container_name: web
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
     image: nginx:alpine
     ports:
       - "8080:80"
     volumes:
       - ../src/web:/usr/share/nginx/html:ro
     restart: unless-stopped
+    networks:
+      - appnet
 
   api:
+    container_name: api
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
     build:
       context: ../src/api
       dockerfile: Dockerfile
@@ -19,8 +33,16 @@ services:
     depends_on:
       - db
     restart: unless-stopped
+    networks:
+      - appnet
 
   db:
+    container_name: db
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $POSTGRES_USER"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
     image: postgres:16-alpine
     environment:
       - POSTGRES_USER=${POSTGRES_USER:-dev}
@@ -31,6 +53,12 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql/data
     restart: unless-stopped
+    networks:
+      - appnet
 
 volumes:
   pgdata:
+
+networks:
+  appnet:
+    driver: bridge
